@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hostel Smart Mart</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Montserrat:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <main class="poster-shell">
+    <!-- Top Poster Card matching the reference split layout -->
+    <section class="poster-card" aria-label="Hostel Smart Mart Hero">
+      <button class="back-btn" id="resetViewBtn" type="button" title="Reset filters" aria-label="Reset filters">
+        &lsaquo;
+      </button>
+
+      <!-- Curved Teal Rim & Photo Window -->
+      <div class="hero-curve-rim"></div>
+      <div class="hero-photo-frame">
+        <img
+          src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1200&q=80"
+          alt="Hostel Smart Mart shelves and daily essentials"
+        />
+      </div>
+
+      <!-- Circular Brand Emblem (top-left) -->
+      <div class="brand-emblem" aria-label="Hostel Smart Mart Emblem">
+        <svg viewBox="0 0 200 200" class="emblem-ring">
+          <defs>
+            <path id="emblemArc" d="M 24,104 A 76,76 0 1,1 176,104" />
+          </defs>
+          <text fill="#1F3B44" font-size="16" font-weight="800" letter-spacing="2.2">
+            <textPath href="#emblemArc" startOffset="50%" text-anchor="middle">
+              HOSTEL SMART MART
+            </textPath>
+          </text>
+        </svg>
+        <div class="emblem-center">
+          <span class="emblem-mark">SM</span>
+          <small>HOSTEL</small>
+        </div>
+      </div>
+
+      <!-- Left Editorial Copy -->
+      <div class="hero-copy">
+        <p class="script-tagline" id="taglineScript">More Than Just a</p>
+        <h1 class="display-title" id="heroTitle">SMART MART</h1>
+        <div class="hero-pill" id="heroPill">IT'S YOUR ROOM ESSENTIALS</div>
+        <p class="hero-subtitle" id="heroSubtitle">
+          Safe, Fast &amp; Student-Friendly<br />
+          Daily Needs for Every Resident.
+        </p>
+        <button class="cta-pill" id="jumpCatalogBtn" type="button">Shop. Save. Study.</button>
+      </div>
+
+      <!-- Circular Stamp Seal (bottom-right of hero) -->
+      <div class="comfort-seal">
+        <span class="seal-script" id="sealScript">Your Comfort,</span>
+        <span class="seal-sub" id="sealSub">OUR PRIORITY</span>
+      </div>
+
+      <!-- 5 Circular Highlight Badges -->
+      <div class="highlights-row" id="highlightsRow"></div>
+
+      <!-- Bottom WhatsApp & Location Bar -->
+      <div class="contact-bar">
+        <div class="contact-col">
+          <span class="contact-icon" aria-hidden="true">WA</span>
+          <div>
+            <div class="contact-label">WHATSAPP US</div>
+            <div class="contact-value" id="whatsappNumber">0349 5324352</div>
+          </div>
+        </div>
+        <div class="contact-divider"></div>
+        <div class="contact-col">
+          <span class="contact-icon" aria-hidden="true">PIN</span>
+          <div>
+            <div class="contact-value address-text" id="addressText">
+              House No: 1451, Street 33 G-11/2, Hostel Block
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Storefront & Order Workspace -->
+    <section class="mart-workspace" id="catalogSection">
+      <div class="workspace-header">
+        <div>
+          <h2 class="section-heading">SMART MART CATALOG</h2>
+          <p class="section-meta" id="statsMeta">Loading inventory...</p>
+        </div>
+        <div class="category-pills" id="categoryPills">
+          <button class="cat-btn active" data-category="All">All</button>
+          <button class="cat-btn" data-category="Snacks">Snacks</button>
+          <button class="cat-btn" data-category="Beverages">Beverages</button>
+          <button class="cat-btn" data-category="Essentials">Essentials</button>
+          <button class="cat-btn" data-category="Study Gear">Study Gear</button>
+        </div>
+      </div>
+
+      <div class="workspace-grid">
+        <div class="products-grid" id="productsGrid"></div>
+
+        <aside class="cart-panel">
+          <h3>ROOM ORDER CART</h3>
+          <div id="cartItems" class="cart-items">
+            <p class="muted">No items added yet.</p>
+          </div>
+          <div class="cart-total-row">
+            <span>Total</span>
+            <strong id="cartTotal">₹0.00</strong>
+          </div>
+
+          <form id="checkoutForm" class="checkout-form">
+            <input type="text" id="studentName" placeholder="Student Name" required />
+            <input type="text" id="roomNumber" placeholder="Room / Bed No. (e.g. B-204)" required />
+            <input type="tel" id="studentPhone" placeholder="WhatsApp / Phone" required />
+            <button type="submit" class="primary-btn">Place Room Order</button>
+          </form>
+          <p id="orderFeedback" class="feedback"></p>
+        </aside>
+      </div>
+
+      <!-- Restock Form + Recent Orders -->
+      <div class="bottom-panels">
+        <form id="addProductForm" class="panel-card">
+          <h3>ADD / RESTOCK ITEM</h3>
+          <input type="text" id="prodName" placeholder="Product Name" required />
+          <div class="two-col">
+            <select id="prodCategory">
+              <option value="Snacks">Snacks</option>
+              <option value="Beverages">Beverages</option>
+              <option value="Essentials">Essentials</option>
+              <option value="Study Gear">Study Gear</option>
+            </select>
+            <input type="text" id="prodBadge" placeholder="Badge (e.g. NEW)" value="NEW" />
+          </div>
+          <div class="two-col">
+            <input type="number" id="prodPrice" placeholder="Price" step="0.5" min="1" required />
+            <input type="number" id="prodStock" placeholder="Stock Qty" min="1" required />
+          </div>
+          <button type="submit" class="secondary-btn">Save to SQLite</button>
+        </form>
+
+        <div class="panel-card">
+          <h3>RECENT ROOM ORDERS</h3>
+          <div id="ordersList" class="orders-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
